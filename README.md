@@ -1,5 +1,9 @@
 # AI Social Publisher & LINE AI Customer Support
 
+**繁體中文** | [English](README-en.md)
+
+---
+
 全方位的社群媒體與客戶服務 AI 平台。整合 **AI 社群貼文與圖片自動生成與排程發布**，以及 **LINE AI 自動客服與真人接管收件匣**。
 
 目前發布功能支援 Meta（Facebook Page）與 LINE Official Account；客服功能支援 LINE 一對一訊息自動回覆、FAQ 知識庫檢索與真人接管機制。
