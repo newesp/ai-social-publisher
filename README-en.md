@@ -39,6 +39,99 @@ Currently, publishing supports Meta (Facebook Page) and LINE Official Account; c
 
 ---
 
+## System Architecture
+
+```mermaid
+flowchart TB
+
+    %% =========================
+    %% External Services
+    %% =========================
+    subgraph External["External Services"]
+        direction LR
+        GoogleAuth["Google OAuth"]
+        OpenAI["OpenAI"]
+        Gemini["Google Gemini"]
+    end
+
+    %% =========================
+    %% Application Layer
+    %% =========================
+    subgraph Application["AI-enabled Cross-System Application"]
+        direction TB
+
+        App["Next.js Application"]
+        AI["AI Services"]
+
+        subgraph Workflows["Workflows"]
+            direction LR
+            Publish["Publishing Workflow"]
+            Support["LINE Support Workflow"]
+        end
+
+        Scheduler["Scheduler / Cron"]
+        Inbox["Support Inbox"]
+    end
+
+    %% =========================
+    %% External Channels
+    %% =========================
+    subgraph Channels["External Channels"]
+        direction LR
+        Meta["Meta / Facebook Page"]
+        LINE["LINE Official Account"]
+    end
+
+    %% =========================
+    %% Data & Infrastructure
+    %% =========================
+    subgraph Data["Data / Infrastructure"]
+        direction LR
+        Blob[(Vercel Blob<br/>Image Storage)]
+        DB[(Turso / libSQL<br/>State & Data)]
+    end
+
+
+    %% Authentication
+    GoogleAuth -->|Authentication| App
+
+    %% AI Providers
+    OpenAI <--> AI
+    Gemini <--> AI
+
+    %% Application orchestration
+    App --> Publish
+    App --> Support
+
+    %% Shared AI capability
+    Publish -.->|Uses AI| AI
+    Support -.->|Uses AI| AI
+
+    %% Publishing workflow
+    Scheduler -->|Scheduled Trigger| Publish
+    Publish -->|Publish| Meta
+    Publish -->|Publish| LINE
+
+    %% LINE inbound support workflow
+    LINE -->|Webhook| App
+
+    %% AI / Human response paths
+    Support -->|AI Reply| LINE
+    Support -->|Human Handoff| Inbox
+    Inbox -->|Human Reply| LINE
+
+    %% Data & storage
+    App <--> DB
+    App <--> Blob
+```
+
+The system utilizes the **Next.js Application** as the central integration layer connecting external AI providers (OpenAI, Google Gemini), social & messaging channels (Meta, LINE), and storage services:
+- **AI-enabled Cross-System Workflows**: Integrates multi-model generation for social copy and images, executing immediate or scheduled multi-platform publishing via the **Publishing Workflow**.
+- **LINE Customer Support & Human-in-the-loop**: Receives customer messages via Webhook, evaluates responses with AI through the **LINE Support Workflow**, and routes complex inquiries to the **Support Inbox** for human agent takeover.
+- **State & Data Persistence**: Uses **Turso (libSQL)** to manage conversation state machines, encrypted credentials, and platform data, with media assets hosted on **Vercel Blob**.
+
+---
+
 ## Tech Stack
 
 - **Frontend & Framework**: Next.js (App Router), React, Mantine UI (@mantine/core, @mantine/dates, @mantine/hooks, @mantine/notifications), Tabler Icons

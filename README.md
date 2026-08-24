@@ -39,6 +39,99 @@
 
 ---
 
+## 系統架構 (System Architecture)
+
+```mermaid
+flowchart TB
+
+    %% =========================
+    %% External Services
+    %% =========================
+    subgraph External["External Services"]
+        direction LR
+        GoogleAuth["Google OAuth"]
+        OpenAI["OpenAI"]
+        Gemini["Google Gemini"]
+    end
+
+    %% =========================
+    %% Application Layer
+    %% =========================
+    subgraph Application["AI-enabled Cross-System Application"]
+        direction TB
+
+        App["Next.js Application"]
+        AI["AI Services"]
+
+        subgraph Workflows["Workflows"]
+            direction LR
+            Publish["Publishing Workflow"]
+            Support["LINE Support Workflow"]
+        end
+
+        Scheduler["Scheduler / Cron"]
+        Inbox["Support Inbox"]
+    end
+
+    %% =========================
+    %% External Channels
+    %% =========================
+    subgraph Channels["External Channels"]
+        direction LR
+        Meta["Meta / Facebook Page"]
+        LINE["LINE Official Account"]
+    end
+
+    %% =========================
+    %% Data & Infrastructure
+    %% =========================
+    subgraph Data["Data / Infrastructure"]
+        direction LR
+        Blob[(Vercel Blob<br/>Image Storage)]
+        DB[(Turso / libSQL<br/>State & Data)]
+    end
+
+
+    %% Authentication
+    GoogleAuth -->|Authentication| App
+
+    %% AI Providers
+    OpenAI <--> AI
+    Gemini <--> AI
+
+    %% Application orchestration
+    App --> Publish
+    App --> Support
+
+    %% Shared AI capability
+    Publish -.->|Uses AI| AI
+    Support -.->|Uses AI| AI
+
+    %% Publishing workflow
+    Scheduler -->|Scheduled Trigger| Publish
+    Publish -->|Publish| Meta
+    Publish -->|Publish| LINE
+
+    %% LINE inbound support workflow
+    LINE -->|Webhook| App
+
+    %% AI / Human response paths
+    Support -->|AI Reply| LINE
+    Support -->|Human Handoff| Inbox
+    Inbox -->|Human Reply| LINE
+
+    %% Data & storage
+    App <--> DB
+    App <--> Blob
+```
+
+本系統以 **Next.js Application** 作為核心整合中樞，串接外部 AI（OpenAI、Google Gemini）、社群與通訊平台（Meta、LINE）及資料庫服務：
+- **AI 跨系統工作流**：整合多模型生成社群文案與圖像，並透過 **Publishing Workflow** 執行即時或排程發布。
+- **LINE 智慧客服與真人接管 (Human-in-the-loop)**：經由 Webhook 接收顧客訊息，由 **LINE Support Workflow** 與 AI 自動判斷回覆；若需人工介入則轉接至 **Support Inbox** 由真人接管回覆。
+- **狀態與資料儲存**：由 **Turso (libSQL)** 統一保存對話狀態機、加密平台憑證與系統資料，圖片媒體則託管於 **Vercel Blob**。
+
+---
+
 ## 技術棧
 
 - **前端與框架**：Next.js (App Router)、React、Mantine UI (@mantine/core, @mantine/dates, @mantine/hooks, @mantine/notifications)、Tabler Icons
