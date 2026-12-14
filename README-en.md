@@ -21,7 +21,7 @@ Currently, publishing supports Meta (Facebook Page) and LINE Official Account; c
 
 ### 2. LINE AI Customer Support
 - **1-on-1 Automated Message Reply**: Receives customer messages via LINE Webhook, using workflows and LLMs to generate contextual and fluent responses automatically.
-- **FAQ Knowledge Base Management (RAG)**: Customizable FAQ content including category, keywords, priority, and internal notes, allowing AI to accurately answer customer questions based on the knowledge base.
+- **FAQ Keyword & Priority Knowledge Base**: Customizable FAQ entries with category, keywords, priority, and internal notes, using keyword and category scoring retrieval so AI answers accurately from your knowledge base.
 - **Handoff & State Machine**:
   - Granular conversation state maintenance (`ai_active`, `waiting_human`, `human_handled`, `resolved`).
   - Automatically transfers the conversation to human support (`waiting_human`) when AI cannot answer or when requested by the customer.
@@ -264,7 +264,7 @@ The system provides two automated cron endpoints protected by `Authorization: Be
 - [LINE AI Support Runbook](docs/line-support-runbook.md): LINE Console setup, readiness checks, daily operation, incident response, and data retention.
 - [Platform Connection Migration Runbook](docs/platform-connection-migration-runbook.md): Database backup, migration, verification, and recovery procedures.
 - [LINE Workflow Runtime Guide](docs/line-workflow-runtime.md): Troubleshooting Workflow registration and execution for developers.
-- [LINE Support RAG Specification](docs/support-rag-implementation-spec.md): Design specifications for future expansions (not currently implemented).
+- [LINE Support Vector RAG Expansion Spec](docs/support-rag-implementation-spec.md): Optional roadmap specification for semantic vector retrieval (the current production version uses FAQ keyword & priority retrieval).
 
 ---
 

@@ -21,7 +21,7 @@
 
 ### 2. LINE AI 客服自動回覆 (LINE AI Customer Support)
 - **一對一自動訊息回覆**：透過 LINE Webhook 接收顧客訊息，利用工作流 (Workflow) 與大語言模型自動生成適切流暢的回覆。
-- **FAQ 知識庫管理 (Knowledge Base / RAG)**：可自訂 FAQ 內容，包含分類、關鍵字、優先權與內部備註，讓 AI 依據知識庫精準回答顧客問題。
+- **FAQ 關鍵字／優先權知識庫管理 (Knowledge Base)**：可自訂 FAQ 內容，包含分類、關鍵字、優先權與內部備註，透過關鍵字與分類評分檢索讓 AI 依據知識庫精準回答顧客問題。
 - **人機接管與狀態管理 (Handoff & State Machine)**：
   - 精細的對話狀態維護（`ai_active`, `waiting_human`, `human_handled`, `resolved`）。
   - 當 AI 無法解答或顧客主動請求時，系統自動將對話轉交人工處理（`waiting_human`）。
@@ -264,7 +264,7 @@ npm run cleanup:legacy-platform-credentials # 清理資料庫中的舊版未加�
 - [LINE AI 客服維運手冊](docs/line-support-runbook.md)：LINE Console 設定、就緒檢查、日常操作、事故處理與資料保留。
 - [平台連線資料庫遷移手冊](docs/platform-connection-migration-runbook.md)：資料庫備份、migration、驗證與復原程序。
 - [LINE Workflow 執行說明](docs/line-workflow-runtime.md)：供開發人員排查 Workflow 註冊與執行問題。
-- [LINE 客服 RAG 設計規格](docs/support-rag-implementation-spec.md)：尚未實作的後續擴充設計，不是目前產品功能說明。
+- [LINE 客服向量 RAG 擴充規格](docs/support-rag-implementation-spec.md)：未來選配的語意向量檢索擴充設計（現行正式版本採用 FAQ 關鍵字與優先權知識庫檢索）。
 
 ---
 
