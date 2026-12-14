@@ -13,7 +13,7 @@ data/settings.json
 docs/handoffs/
 docs/plan.md
 docs/superpowers/
-tests/
+tests/fb-token-app/
 
 .vercel
 .env*
